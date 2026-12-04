@@ -1,0 +1,21 @@
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Backup files
+*.backup
+*.bak
+index-stacked.html
+
+# Private configuration
+.env
+config.local.json
+
+# Local application data
+menorah_state.json
+calendar_cache.json
+*.log
+
+# Python virtual environments
+venv/
+.venv/

@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eMenorah</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at 50% 25%,
+        #141c2b,
+        #060910 78%
+    );
+    color: #e9d6ae;
+    font-family: Georgia, serif;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+svg {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+}
+
+.greeting {
+    font-size: clamp(22px, 3.8vh, 42px);
+}
+
+.english {
+    font-size: clamp(18px, 3vh, 34px);
+    margin-top: 4px;
+}
+
+.night {
+    font-size: clamp(12px, 1.8vh, 20px);
+    letter-spacing: 3px;
+    color: #baa98b;
+    margin: 10px 0;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-top: 1px solid #54472f;
+    margin: 8px 4vw 0;
+    padding: 15px 0 20px;
+}
+
+.info div {
+    padding: 0 8px;
+}
+
+.middle {
+    border-left: 1px solid #3d3629;
+    border-right: 1px solid #3d3629;
+}
+
+.primary {
+    font-size: clamp(16px, 2.8vh, 30px);
+}
+
+.secondary {
+    font-size: clamp(12px, 1.8vh, 20px);
+    color: #bfb9ae;
+    margin-top: 7px;
+}
+
+.flame {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: flicker 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+    0% {
+        transform: rotate(-2deg) scale(.96, 1.03);
+    }
+    50% {
+        transform: rotate(2deg) scale(1.04, .96);
+    }
+    100% {
+        transform: rotate(-1deg) scale(1, 1.02);
+    }
+}
+body {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: 1.2fr .6fr .4fr 3fr;
+    padding: 3vh 2vw;
+}
+
+.stage {
+    grid-column: 1;
+    grid-row: 1 / 5;
+}
+
+.stage svg {
+    width: 100%;
+    height: 100%;
+}
+
+.greeting {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    font-size: 5.5vh;
+}
+
+.english {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 4vh;
+}
+
+.night {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 2.3vh;
+}
+
+.info {
+    grid-column: 2;
+    grid-row: 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin: 0 2vw;
+    padding: 1vh 0;
+}
+
+.info > div {
+    padding: 1.5vh 0;
+}
+
+.middle {
+    border-left: none;
+    border-right: none;
+}
+
+.primary {
+    font-size: 4.5vh;
+}
+
+.secondary {
+    font-size: 2.5vh;
+}
+
+#clock {
+    font-size: 8vh;
+}
+
+#lighting {
+    font-size: 3.5vh;
+}
+* { cursor: none !important; }
+</style>
+</head>
+
+<body>
+
+<div class="stage">
+<svg viewBox="140 -20 480 475">
+
+<defs>
+
+<linearGradient id="gold">
+    <stop offset="0%" stop-color="#654b28"/>
+    <stop offset="22%" stop-color="#ad8a4b"/>
+    <stop offset="43%" stop-color="#e9d3a0"/>
+    <stop offset="60%" stop-color="#bba06a"/>
+    <stop offset="82%" stop-color="#8d6b35"/>
+    <stop offset="100%" stop-color="#57401f"/>
+</linearGradient>
+
+<linearGradient id="red">
+    <stop stop-color="#721b1b"/>
+    <stop offset="40%" stop-color="#ed5555"/>
+    <stop offset="100%" stop-color="#9b2020"/>
+</linearGradient>
+
+<linearGradient id="white">
+    <stop stop-color="#b5aa92"/>
+    <stop offset="40%" stop-color="#fff9e8"/>
+    <stop offset="100%" stop-color="#c8bda7"/>
+</linearGradient>
+
+<linearGradient id="blue">
+    <stop stop-color="#173878"/>
+    <stop offset="40%" stop-color="#6398ef"/>
+    <stop offset="100%" stop-color="#244785"/>
+</linearGradient>
+
+<linearGradient id="yellow">
+    <stop stop-color="#a77b13"/>
+    <stop offset="40%" stop-color="#ffe16a"/>
+    <stop offset="100%" stop-color="#c6a020"/>
+</linearGradient>
+
+<radialGradient id="halo">
+    <stop stop-color="#ffc46b" stop-opacity=".26"/>
+    <stop offset="100%" stop-color="#ffc46b" stop-opacity="0"/>
+</radialGradient>
+
+<linearGradient id="fire" x1="0" y1="1" x2="0" y2="0">
+    <stop stop-color="#e58c37"/>
+    <stop offset="45%" stop-color="#fff1b4"/>
+    <stop offset="100%" stop-color="#eaa34b"/>
+</linearGradient>
+
+</defs>
+
+<g id="glows"></g>
+
+<g fill="none" stroke="url(#gold)" stroke-linecap="round">
+
+<path d="M180 186 C180 284 271 310 380 310
+         C489 310 580 284 580 186"
+      stroke-width="15"/>
+
+<path d="M230 186 C230 261 295 278 380 278
+         C465 278 530 261 530 186"
+      stroke-width="14"/>
+
+<path d="M280 186 C280 237 325 246 380 246
+         C435 246 480 237 480 186"
+      stroke-width="13"/>
+
+<path d="M330 186 C330 210 350 215 380 215
+         C410 215 430 210 430 186"
+      stroke-width="12"/>
+
+</g>
+
+<path d="M370 150 L390 150 L395 391 L365 391 Z"
+      fill="url(#gold)"/>
+
+<rect x="367" y="177" width="26" height="7"
+      rx="3" fill="url(#gold)"/>
+
+<circle cx="380" cy="389" r="19"
+        fill="url(#gold)"/>
+
+<rect x="341" y="406" width="78" height="9"
+      rx="4" fill="url(#gold)"/>
+
+<path d="M340 414 H420 Q451 414 455 433
+         H305 Q309 414 340 414Z"
+      fill="url(#gold)"/>
+
+<g id="cups"></g>
+<g id="candles"></g>
+
+</svg>
+</div>
+
+<div class="greeting" lang="he" dir="rtl">חנוכה שמח</div>
+<div class="english">Happy Hanukkah</div>
+<div class="night" id="nightlabel"></div>
+
+<div class="info">
+
+    <div>
+        <div class="primary" id="clock"></div>
+        <div class="secondary" id="date"></div>
+    </div>
+
+    <div class="middle">
+        <div class="primary" id="hebrewdate">
+            Hebrew Calendar
+        </div>
+        <div class="secondary" id="hebrewscript">
+            Calendar setup pending
+        </div>
+    </div>
+
+    <div>
+        <div class="primary">Candle Lighting</div>
+        <div class="secondary" id="lighting">
+            Schedule setup pending
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const palette = ["red", "white", "blue", "yellow"];
+
+let night = 1;
+let lit = true;
+let colors = [];
+
+function randomizeColors() {
+    colors = Array.from(
+        {length: 9},
+        () => palette[Math.floor(Math.random() * 4)]
+    );
+}
+
+function drawMenorah() {
+
+    const cups = document.getElementById("cups");
+    const candles = document.getElementById("candles");
+    const glows = document.getElementById("glows");
+
+    cups.innerHTML = "";
+    candles.innerHTML = "";
+    glows.innerHTML = "";
+
+    for (let i = 0; i < 9; i++) {
+
+        const x = 180 + i * 50;
+        const y = i === 4 ? 123 : 155;
+
+        cups.innerHTML += `
+            <g transform="translate(${x},${y})">
+                <path d="M-17 0 H17 L13 20
+                         Q10 29 0 29
+                         Q-10 29 -13 20Z"
+                      fill="url(#gold)"/>
+                <rect x="-19" y="-3"
+                      width="38" height="7"
+                      rx="3" fill="url(#gold)"/>
+            </g>
+        `;
+
+        const position = i > 4 ? 9 - i : 8 - i;
+
+        if (night > 0 && (i === 4 || position <= night)) {
+
+            const top = y - 77;
+
+            candles.innerHTML += `
+                <rect x="${x - 9}" y="${top}"
+                      width="18" height="77"
+                      rx="3" fill="url(#${colors[i]})"/>
+
+                <rect x="${x - 1.5}" y="${top - 7}"
+                      width="3" height="8"
+                      fill="#777064"/>
+            `;
+
+            if (lit) {
+
+                glows.innerHTML += `
+                    <ellipse cx="${x}" cy="${top - 22}"
+                             rx="55" ry="60"
+                             fill="url(#halo)"/>
+                `;
+
+                candles.innerHTML += `
+                    <g class="flame"
+                       style="animation-delay:${i * -.19}s">
+
+                        <path d="M${x} ${top - 46}
+                            C${x + 3} ${top - 31}
+                             ${x + 17} ${top - 22}
+                             ${x + 8} ${top - 10}
+                            Q${x} ${top - 2}
+                             ${x - 8} ${top - 10}
+                            C${x - 19} ${top - 24}
+                             ${x - 3} ${top - 32}
+                             ${x} ${top - 46}Z"
+                            fill="url(#fire)"/>
+
+                        <ellipse cx="${x}" cy="${top - 16}"
+                                 rx="4" ry="9"
+                                 fill="#fff9df"/>
+
+                    </g>
+                `;
+            }
+        }
+    }
+
+    document.getElementById("nightlabel").textContent =
+        night === 0
+        ? "AWAITING HANUKKAH"
+        : `NIGHT ${night} OF 8`;
+}
+
+function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-US", {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+            timeZone: "America/New_York"
+        });
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "America/New_York"
+        });
+}
+
+document.addEventListener("keydown", function(event) {
+
+    if (/^[0-8]$/.test(event.key)) {
+        night = Number(event.key);
+        lit = true;
+        randomizeColors();
+        drawMenorah();
+    }
+
+    if (event.key.toLowerCase() === "r") {
+        randomizeColors();
+        drawMenorah();
+    }
+
+    if (event.key.toLowerCase() === "l") {
+        lit = !lit;
+        drawMenorah();
+    }
+});
+
+randomizeColors();
+drawMenorah();
+updateClock();
+setInterval(updateClock, 1000);
+
+async function updateCalendar() {
+    try {
+        const response = await fetch("/api/status", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Calendar request failed");
+        }
+
+        const data = await response.json();
+
+        if (data.calendar_error) {
+            throw new Error(data.calendar_error);
+        }
+
+        document.getElementById("hebrewdate").textContent =
+            data.hebrew_date;
+
+        document.getElementById("hebrewscript").textContent =
+            data.hebrew_script;
+
+        document.getElementById("lighting").textContent =
+            data.candle_lighting +
+            (data.lighting_note
+                ? " — " + data.lighting_note
+                : "");
+
+    } catch (error) {
+        console.error("Calendar error:", error);
+    }
+}
+
+updateCalendar();
+setInterval(updateCalendar, 60000);
+
+</script>
+
+</body>
+</html>

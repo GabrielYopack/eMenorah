@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=eMenorah
+Comment=Digital Hanukkah Display
+Exec=/home/YOUR_USERNAME/eMenorah/start-kiosk.sh
+Terminal=false
+X-GNOME-Autostart-enabled=true
